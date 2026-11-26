@@ -78,7 +78,7 @@ auth for your services
   session:
     cookies:
       - domain: 'example.com'
-        authelia_url: 'https://auth.example.com'
+        authelia_url: 'https://auth-docker.example.com'
         default_redirection_url: 'https://dashboard.example.com'
 
   authentication_backend:
@@ -121,6 +121,15 @@ auth for your services
       filename: '/config/notifications.txt'
 
   ```
+
+## Hostname
+Authelia is served at `auth-docker.<domain>` (the `auth.<domain>` name belongs to another identity provider).
+
+- Set `session.cookies[].authelia_url` in `/mnt/fast/appdata/authelia/config/configuration.yml` on the server to the same URL, e.g. `https://auth-docker.example.com`. Authelia builds its login redirect from this value.
+- Leave the cookie `domain` as the parent domain (e.g. `example.com`). It must be a suffix of the `authelia_url` host, so the protected apps keep sharing the same session cookie.
+- Restart the Authelia container after changing the file.
+- The `authelia@docker` middleware name and its internal address are unchanged, so protected stacks need no edit.
+- You may need to sign in again after the restart.
 
 ## Generate a password
 ```bash
