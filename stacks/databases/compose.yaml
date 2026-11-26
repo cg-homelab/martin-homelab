@@ -26,7 +26,7 @@ services:
 
   db-ts:
     container_name: db-ts
-    image: timescale/timescaledb-ha:pg17
+    image: timescale/timescaledb-ha:pg17-ts2.24
     restart: unless-stopped
     # shm_size: 2048mb
     deploy:
